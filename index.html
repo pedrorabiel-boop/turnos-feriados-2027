@@ -54,7 +54,7 @@ ul{padding-left:20px;margin:0 0 20px}
 <section><h2>Quién es cada letra</h2>
 <p>Busca el turno de cada persona en la semana del lunes 4 de enero de 2027 y escribe su nombre en esa letra. Con eso queda definido su año completo.</p>
 <h3>Médicos de la rotativa semanal</h3><div class="names" id="na"></div>
-<h3 style="margin-top:28px">Médicos de refuerzo (turno cada 6 días)</h3><p>Marca los dos que entran al sorteo.</p><div class="names" id="nb"></div>
+<h3 style="margin-top:28px">Médicos de refuerzo (turno cada 6 días)</h3><p>H y J entran al sorteo. Si cambia, marca aquí a los dos que correspondan.</p><div class="names" id="nb"></div>
 <p class="mut" style="margin-top:20px">Los nombres quedan guardados en este navegador y no se suben a internet.</p>
 <div id="share" hidden><button type="button" id="copy">Copiar enlace con los nombres</button><p class="mut" id="msg" role="status" style="margin-top:10px">Quien abra ese enlace verá los nombres, los refuerzos y los feriados que marcaste.</p><input id="url" aria-label="Enlace" readonly hidden></div></section>
 <section><h2>Detalle y calendario</h2><p id="who"></p><ul id="det"></ul>
@@ -85,8 +85,9 @@ for(const [x,n,d] of [['12-24','Navidad','24 al 25 dic'],['12-31','Fin de año',
 const isF=new Map(F.map(f=>[Y(f[0]),f[1]])),long=new Set(LW.slice(0,9).flatMap(e=>range(Y(e[0]),Y(e[1]))));
 const HIT=E.map(e=>{const o={};for(const [t,h] of e.s)for(const p of on(t)[h])(o[p]??={})[t]=((o[p]||{})[t]||0)+(h?2:1);return o});
 const lab=(t,v)=>DL[dow(t)]+(v===3?' 24 h':v===2?' noche':' día');
-let S={N:Array(13).fill(''),R:[],X:[],me:0};
-const take=s=>{if(!s||!Array.isArray(s.N))return;const ints=(a,lo,hi)=>Array.isArray(a)?[...new Set(a)].filter(x=>Number.isInteger(x)&&x>=lo&&x<hi):[];S={N:S.N.map((_,i)=>String(s.N[i]||'').slice(0,30)),R:ints(s.R,7,13).slice(0,2),X:ints(s.X,0,E.length),me:ints([s.me],0,13)[0]||0}};
+// H y J entran al sorteo (definido el 30 dic 2026); v:2 marca lo guardado después de esa definición
+const RD=[7,9];let S={v:2,N:Array(13).fill(''),R:[...RD],X:[],me:0};
+const take=s=>{if(!s||!Array.isArray(s.N))return;const ints=(a,lo,hi)=>Array.isArray(a)?[...new Set(a)].filter(x=>Number.isInteger(x)&&x>=lo&&x<hi):[];S={v:2,N:S.N.map((_,i)=>String(s.N[i]||'').slice(0,30)),R:s.v===2?ints(s.R,7,13).slice(0,2):[...RD],X:ints(s.X,0,E.length),me:ints([s.me],0,13)[0]||0}};
 const save=()=>{try{localStorage.setItem('turnos27b',JSON.stringify(S))}catch(e){}};
 try{take(JSON.parse(localStorage.getItem('turnos27b')))}catch(e){}
 function fromLink(){if(!location.hash.startsWith('#d='))return false;try{take(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));save();history.replaceState(null,'',location.pathname)}catch(e){}return true}
