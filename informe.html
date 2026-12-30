@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de feriados 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body data-modo="informe">
+<header><h1 id="t"></h1><p id="sub"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Quién tiene turno en cada feriado"><table id="m"></table></div>
+<p class="mut" style="margin-top:12px">Casilla roja: turnos que comprometen ese feriado. Dos turnos en el mismo feriado cuentan como uno solo.</p>
+<p class="mut">A a G son la rotativa semanal: A tiene turno el lunes 4 de enero, B el martes 5, y así hasta G, el domingo 10. H a M son los refuerzos: H hace el día del lunes 4 de enero, I el del martes 5, y así hasta M, el sábado 9.</p></header>
+<section><h2>Calendario anual</h2>
+<p class="mut">En cada día, arriba va la rotativa semanal y abajo el refuerzo. Dos letras significan día y noche. Número rojo: feriado. Fondo rosado: fin de semana largo.</p>
+<div class="months" id="cal"></div></section>
+<section><h2>Los 17 feriados de 2027</h2><div class="scroll"><table id="h"></table></div></section>
+<section><h2>Cómo se contó</h2>
+<p>Un fin de semana largo compromete a quien tenga al menos un turno de día o de noche en cualquiera de sus días. Cuando el feriado es lunes, eso incluye a quien hace el viernes, porque cubre la noche del sábado. Un feriado aislado compromete a quienes tienen turno ese día.</p>
+<p>Navidad compromete a quienes trabajan la noche del 24, el día 25 o la noche del 25. El fin de año se cuenta igual: la noche del 31 de diciembre de 2027, el día 1 y la noche del 1 de enero de 2028. El Año Nuevo que abre 2027 se cuenta como fin de semana largo, del 1 al 3 de enero, sin la noche del 31 de diciembre de 2026.</p>
+<p>No se cuenta la noche de la víspera de un fin de semana largo. El 1 de mayo y el 15 de agosto caen en fin de semana común y no entran al conteo. No se incluyen feriados regionales. Las fechas se contrastaron con prensa y calendarios web, no con el texto oficial.</p></section>
+<script src="turnos.js"></script></body></html>
