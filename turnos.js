@@ -27,13 +27,13 @@ if(!INF)try{take(JSON.parse(localStorage.getItem('turnos27b')))}catch(e){}
 function fromLink(){if(!location.hash.startsWith('#d='))return false;try{take(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));if(!INF){save();history.replaceState(null,'',location.pathname)}}catch(e){}return true}
 fromLink();
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=i=>LT[i]+(S.N[i].trim()?' · '+esc(S.N[i].trim()):''),full=i=>S.N[i].trim()?esc(S.N[i].trim())+' ('+LT[i]+')':'Médico '+LT[i];
-const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1],num=x=>x.toFixed(1).replace('.',',').replace(',0','');
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1],med=(c,v)=>c+(c===1?' médico':' médicos')+' con '+v,parejo=(s,n)=>{const q=Math.floor(s/n),x=s%n;return x?med(x,q+1)+' y '+med(n-x,q):med(n,q)};
 function draw(){
  const T=S.N.map((_,i)=>HIT.filter((o,k)=>o[i]&&!S.X.includes(k)).length),tot=E.length-S.X.length;
  const pool=[0,1,2,3,4,5,6,...S.R].sort((a,b)=>T[b]-T[a]||a-b),rest=[7,8,9,10,11,12].filter(i=>!S.R.includes(i)).sort((a,b)=>T[b]-T[a]||a-b);
  const mx=T[pool[0]],mn=T[pool[pool.length-1]],pk=v=>pool.filter(i=>T[i]===v).map(full),a=pk(mx),b=pk(mn),sum=pool.reduce((s,i)=>s+T[i],0);
  $('t').innerHTML=mx===mn?'Todos comprometen '+mx+' de '+tot+' feriados':list(a)+(a.length>1?' comprometen ':' compromete ')+mx+' de '+tot+' feriados; '+list(b)+', '+mn;
- $('sub').textContent='Entre las '+pool.length+' personas del sorteo suman '+sum+' feriados comprometidos: el reparto parejo sería '+num(sum/pool.length)+' por persona. '+(S.R.length<2&&!INF?'Falta marcar '+(S.R.length?'un médico':'dos médicos')+' de refuerzo para el sorteo.':'');
+ $('sub').textContent='Entre las '+pool.length+' personas del sorteo suman '+sum+' feriados comprometidos: el reparto parejo sería '+parejo(sum,pool.length)+'. '+(S.R.length<2&&!INF?'Falta marcar '+(S.R.length?'un médico':'dos médicos')+' de refuerzo para el sorteo.':'');
  const ver=k=>!INF||!S.X.includes(k),cab=i=>'<span>'+nm(i)+'</span><b>'+T[i]+'</b>';
  const row=i=>'<tr class="'+(i===S.me&&!INF?'on':'')+'"><th class="name">'+(INF?'<div>'+cab(i)+'</div>':'<button type="button" data-i="'+i+'" aria-pressed="'+(i===S.me)+'">'+cab(i)+'</button>')+'</th>'+HIT.map((o,k)=>!ver(k)?'':'<td class="'+(o[i]?'hit ':'')+(S.X.includes(k)?'off':'')+'">'+(o[i]?Object.entries(o[i]).map(([t,v])=>lab(+t,v)).join('<br>'):'')+'</td>').join('')+'</tr>',grp=x=>'<tr class="grp"><th colspan="'+(E.length+1)+'"><span>'+x+'</span></th></tr>';
  $('m').innerHTML='<thead><tr><th class="name">Persona y total</th>'+E.map((e,k)=>!ver(k)?'':'<th>'+e.n+'<br>'+e.d+(INF?'':'<br><input type="checkbox" id="x'+k+'" data-k="'+k+'" aria-label="Contar '+e.n+'"'+(S.X.includes(k)?'':' checked')+'>')+'</th>').join('')+'</tr></thead><tbody>'+grp('Entran al sorteo')+pool.map(row).join('')+grp('Refuerzos fuera del sorteo')+rest.map(row).join('')+'</tbody>';
